@@ -191,11 +191,15 @@ try {
     }
 
 
+    # webgpu.h includes "dawn/dawn_version.h", so it needs to be in a dawn subfolder
+    New-Item -ItemType Directory -Force -Path "$outputFolder\dawn" | Out-Null
+
     write-host "copying files to output folder"
     if ($osWindows) {
 
         #copy header to output folder"
         Copy-Item .\dawn_build_$architecture\gen\include\dawn\webgpu.h "$outputFolder\webgpu.h"
+        Copy-Item .\dawn_build_$architecture\gen\include\dawn\dawn_version.h "$outputFolder\dawn\dawn_version.h"
         #copy lib to output folder"
         Copy-Item .\dawn_build_$architecture\src\dawn\native\Release\webgpu_dawn.lib "$outputFolder\webgpu_dawn.lib"
         #copy dll to output folder"
@@ -204,6 +208,7 @@ try {
     elseif ($osMacOS) {
         #copy header to output folder"
         Copy-Item .\dawn_build_$architecture\gen\include\dawn\webgpu.h "$outputFolder\webgpu.h"
+        Copy-Item .\dawn_build_$architecture\gen\include\dawn\dawn_version.h "$outputFolder\dawn\dawn_version.h"
         #copy dylib to output folder"
         Copy-Item .\dawn_build_$architecture\src\dawn\native\libwebgpu_dawn.dylib "$outputFolder\libwebgpu_dawn.dylib"
     }
@@ -211,6 +216,7 @@ try {
     elseif ($osLinux) {
         #copy header to output folder"
         Copy-Item .\dawn_build\gen\include\dawn\webgpu.h "$outputFolder\webgpu.h"
+        Copy-Item .\dawn_build\gen\include\dawn\dawn_version.h "$outputFolder\dawn\dawn_version.h"
         #copy so to output folder"
         Copy-Item .\dawn_build\src\dawn\native\libwebgpu_dawn.so "$outputFolder\libwebgpu_dawn.so"
     }
